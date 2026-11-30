@@ -29,8 +29,14 @@ export function createApp(store,config){
  async function list(prefix){return store.list(prefix)}
  async function rateLimit(req,failed=false){const ip=req.headers.get('eo-connecting-ip')||req.headers.get('x-real-ip')||'local';const key='limits/'+hash(ip).slice(0,32),now=Date.now(),old=await store.get(key);let r=old&&old.until>now?old:{count:0,until:now+600000};if(r.count>=25)return false;if(failed){r.count++;await store.set(key,r)}return true}
  async function body(req){const reader=req.body?.getReader();if(!reader)return {};let total=0,chunks=[];while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>750000){await reader.cancel();throw Object.assign(Error('内容太大，请减少照片'),{status:413})}chunks.push(value)}return JSON.parse(Buffer.concat(chunks).toString('utf8'))}
- async function snapshot(me,trash=false,options={}){const page=await pagePosts(store,me,trash,options);const all=page.posts,ids=all.map(p=>p.id);const [raw,comments,hugs,remarks,favorites]=await Promise.all([list('members/'),store.related?store.related('comments/',ids):list('comments/'),store.related?store.related('hugs/',ids):list('hugs/'),list('remarks/'+me.id+'/'),store.related?store.related('favorites/'+me.id+'/',ids):list('favorites/'+me.id+'/')]);const ms=await Promise.all(raw.map(fixedLabel));const pending=trash?await Promise.all((await list('purges/')).filter(j=>j.author===me.id).map(async j=>await store.get('posts/'+j.id)?null:{id:j.id,created:j.created})):[];const members=ms.filter(m=>m.active).map(m=>{const remark=m.id===me.id?'':remarks.find(r=>r.targetId===m.id)?.remark||'';return {...cleanMember(m),remark,displayName:remark||m.name}});return {me:me.id,members,nextCursor:page.nextCursor,...(options.memory&&options.includeMonths?{months:await allMonths(store,me.id,options)}:{}),...(trash?{pendingPurges:pending.filter(Boolean)}:{}),posts:all.filter(p=>trash?!!p.deleted&&p.author===me.id:!p.deleted&&canSee(p,me.id)).sort((a,b)=>String(trash?b.deleted:b.created).localeCompare(String(trash?a.deleted:a.created))).map(p=>{const {requestHash,requestId,...entry}=p;return {...entry,favorite:favorites.some(f=>f.entry===p.id&&f.active),images:config.photoUrl?p.images.map((x,i)=>config.photoUrl(p,i)):p.images,comments:comments.filter(c=>c.entry===p.id).sort((a,b)=>a.created.localeCompare(b.created)).map(c=>({...c,...(c.image&&config.commentPhotoUrl?{image:config.commentPhotoUrl(p,c)}:{})})),hugged:hugs.some(h=>h.entry===p.id&&h.author===me.id&&h.active),embraced:hugs.some(h=>h.entry===p.id&&h.active)}})}}
+ async function snapshot(me,trash=false,options={}){const page=await pagePosts(store,me,trash,options);const all=page.posts,ids=all.map(p=>p.id);const [raw,comments,hugs,remarks,favorites]=store.snapshotData?await store.snapshotData(me.id,ids):await Promise.all([list('members/'),store.related?store.related('comments/',ids):list('comments/'),store.related?store.related('hugs/',ids):list('hugs/'),list('remarks/'+me.id+'/'),store.related?store.related('favorites/'+me.id+'/',ids):list('favorites/'+me.id+'/')]);const ms=await Promise.all(raw.map(fixedLabel));const pending=trash?await Promise.all((await list('purges/')).filter(j=>j.author===me.id).map(async j=>await store.get('posts/'+j.id)?null:{id:j.id,created:j.created})):[];const members=ms.filter(m=>m.active).map(m=>{const remark=m.id===me.id?'':remarks.find(r=>r.targetId===m.id)?.remark||'';return {...cleanMember(m),remark,displayName:remark||m.name}});return {me:me.id,members,nextCursor:page.nextCursor,...(options.memory&&options.includeMonths?{months:await allMonths(store,me.id,options)}:{}),...(trash?{pendingPurges:pending.filter(Boolean)}:{}),posts:all.filter(p=>trash?!!p.deleted&&p.author===me.id:!p.deleted&&canSee(p,me.id)).sort((a,b)=>String(trash?b.deleted:b.created).localeCompare(String(trash?a.deleted:a.created))).map(p=>{const {requestHash,requestId,...entry}=p;return {...entry,favorite:favorites.some(f=>f.entry===p.id&&f.active),images:config.photoUrl?p.images.map((x,i)=>config.photoUrl(p,i)):p.images,comments:comments.filter(c=>c.entry===p.id).sort((a,b)=>a.created.localeCompare(b.created)).map(c=>({...c,...(c.image&&config.commentPhotoUrl?{image:config.commentPhotoUrl(p,c)}:{})})),hugged:hugs.some(h=>h.entry===p.id&&h.author===me.id&&h.active),embraced:hugs.some(h=>h.entry===p.id&&h.active)}})}}
 
+ async function activitySnapshot(viewer){
+  const checkedAt=new Date().toISOString(),key='activity/'+viewer;
+  let seen=await store.get(key);
+  if(!seen){await compareWrite(store,key,null,{seenAt:checkedAt});seen=await store.get(key)}
+  return {...await activityData(store,viewer,seen?.seenAt||checkedAt,checkedAt),checkedAt};
+ }
  return async function handle(req){try{
  if(!configReady)return json({error:'管理员尚未完成网站设置，请配置管理员密码和会话密钥。'},503);
  const path=new URL(req.url).pathname;
@@ -38,7 +44,7 @@ export function createApp(store,config){
  if(req.method==='POST'&&req.headers.get('origin')!==new URL(req.url).origin)return json({error:'请求来源不匹配'},403);
  if(path==='/api/access'){
  const me=await authenticate(req);
- if(req.method==='GET')return json({authenticated:!!me,admin:me?.id==='owner',name:me?.name});
+ if(req.method==='GET')return json({authenticated:!!me,admin:me?.id==='owner',name:me?.name,...(me?{me:me.id}:{})});
  const b=await body(req);
  if(b.action==='logout')return json({ok:true},200,{'Set-Cookie':cookie('',0)});
  if(b.action==='login'){
@@ -75,11 +81,33 @@ export function createApp(store,config){
  const me=await authenticate(req);if(!me){if(req.method==='GET'&&new URL(req.url).searchParams.get('bootstrap')==='1')return json({authenticated:false});return json({error:'请先登录'},401)}
  if(req.method==='GET'){
  const q=new URL(req.url).searchParams;
- if(q.get('view')==='activity'){const checkedAt=new Date().toISOString(),key='activity/'+me.id;let seen=await store.get(key);if(!seen){await compareWrite(store,key,null,{seenAt:checkedAt});seen=await store.get(key)}return json({...await activityData(store,me.id,seen?.seenAt||checkedAt,checkedAt),checkedAt})}
+ if(q.get('view')==='activity')return json(await activitySnapshot(me.id));
  const options={cursor:q.get('cursor'),filter:q.get('filter'),limit:30,...(q.get('entry')&&validId(q.get('entry'))?{entry:q.get('entry')}:{}),...(q.get('view')==='memory'?memoryOptions(q):{})};
- const readAt=new Date().toISOString(),result=await snapshot(me,q.get('view')==='trash',options);return json({...result,...(options.entry?{readAt}:{}),...(q.get('bootstrap')==='1'?{authenticated:true,admin:me.id==='owner',name:me.name}:{})})
+ const readAt=new Date().toISOString(),result=await snapshot(me,q.get('view')==='trash',options);const activity=q.get('activity')==='1'?await activitySnapshot(me.id):undefined;return json({...result,...(activity?{activity}:{}),readAt,...(q.get('bootstrap')==='1'?{authenticated:true,admin:me.id==='owner',name:me.name}:{})})
  }
  const b=await body(req),id=me.id;
+ if(b.action==='activitySeenBatch'){
+  if(!Array.isArray(b.entries)||!b.entries.length||b.entries.length>30)return json({error:'已读记录数量不正确'},400);
+  const marks=new Map();
+  for(const mark of b.entries){
+   if(!validId(mark?.entry)||typeof mark.until!=='string'||!Number.isFinite(Date.parse(mark.until))||Date.parse(mark.until)>Date.now())return json({error:'提示时间或记录编号不正确'},400);
+   const until=new Date(mark.until).toISOString();
+   if(!marks.has(mark.entry)||marks.get(mark.entry)<until)marks.set(mark.entry,until);
+  }
+  // Hidden or inaccessible records are skipped so one revoked share cannot block the batch.
+  const keys=[...marks.keys()].map(entry=>'posts/'+entry);
+  const posts=store.getMany?await store.getMany(keys):await Promise.all(keys.map(key=>store.get(key)));
+  const visible=new Set(posts.filter(post=>post&&!post.deleted&&canSee(post,id)).map(post=>post.id));
+  const available=[...marks].filter(([entry])=>visible.has(entry));
+  const key='activity/'+id;
+  for(let attempt=0;attempt<5;attempt++){
+   const old=await store.get(key),seenAt=old?.seenAt||new Date().toISOString();
+   const entrySeen={...old?.entrySeen};let changed=false;
+   for(const [entry,until]of available)if(until>(entrySeen[entry]||seenAt)){entrySeen[entry]=until;changed=true}
+   if(!changed||await compareWrite(store,key,old,{...old,seenAt,entrySeen}))return json({ok:true,...await activitySnapshot(id)});
+  }
+  return json({error:'提示状态暂未同步，请稍后重试'},503);
+ }
  if(b.action==='activitySeen'){if(typeof b.until!=='string'||!Number.isFinite(Date.parse(b.until))||Date.parse(b.until)>Date.now())return json({error:'提示时间不正确'},400);const until=new Date(b.until).toISOString(),key='activity/'+id;const entry=b.entry;if(entry!==undefined){if(!validId(entry))return json({error:'记录编号不正确'},400);const p=await store.get('posts/'+entry);if(!p||p.deleted||!canSee(p,id))return json({error:'这条记录不可访问'},404)}for(let i=0;i<5;i++){const old=await store.get(key),seenAt=old?.seenAt||until;let next;if(entry){const previous=old?.entrySeen?.[entry]||seenAt;if(previous>=until)return json({ok:true,...await activityData(store,id,seenAt,new Date().toISOString()),checkedAt:new Date().toISOString()});next={...old,seenAt,entrySeen:{...old?.entrySeen,[entry]:until}}}else{const latest=seenAt>until?seenAt:until;next={...old,seenAt:latest,entrySeen:Object.fromEntries(Object.entries(old?.entrySeen||{}).filter(([,at])=>at>latest))}}if(await compareWrite(store,key,old,next)){const checkedAt=new Date().toISOString();return json({ok:true,...await activityData(store,id,next.seenAt,checkedAt),checkedAt})}}return json({error:'提示状态暂未同步，请稍后重试'},503)}
 
  if(['importPost','importComment'].includes(b.action))return json(await importBackup(store,config,me,b));

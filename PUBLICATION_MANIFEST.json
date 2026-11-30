@@ -58,8 +58,8 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "bytes": 7550,
-      "sha256": "caa93eb88871e338445beb2434e334d846e38e751c85ff0075c657289d723890"
+      "bytes": 8534,
+      "sha256": "4bf7769e65feee902b0cc91852a08154183aba79ca23a4fee2b08dc130f4d58b"
     },
     {
       "path": "docs/PRIVACY_AUDIT.md",
@@ -68,13 +68,13 @@
     },
     {
       "path": "docs/PRIVACY.md",
-      "bytes": 1995,
-      "sha256": "56dc23e262df83f4e307aab2ed3e15888f2654d627354b449e5b2415bebc9c15"
+      "bytes": 2620,
+      "sha256": "0822664d179506ed41bd5c6deeeb9b9bdca86759c657226b079fe8b9dd201d2a"
     },
     {
       "path": "docs/USER_GUIDE.md",
-      "bytes": 12427,
-      "sha256": "5b1042c9b7e7894241c3c18990f6bfb09458be63058247352aa63b372b63fc8e"
+      "bytes": 13468,
+      "sha256": "9bd5d44beb0d2ee8284620536c0c2cfbcce6ce237596e9012f19bec5f3d2caed"
     },
     {
       "path": "LICENSE",
@@ -98,13 +98,13 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 683,
-      "sha256": "297f3c92d2534c32acd322e47fff6042d530ef0e72ad250b2d6ff86c93ba3348"
+      "bytes": 676,
+      "sha256": "ded0e514b218e1f39e0055f908d6e2e2e8f400ad5e68ef4fd926f0ea5c3e03ec"
     },
     {
       "path": "README.md",
-      "bytes": 30045,
-      "sha256": "4aca77f1bdf81c16a681e6fee48d9b2cf9f75f4bd95d4060f1acfcc0587a11cd"
+      "bytes": 32324,
+      "sha256": "cb2529071f06a0702c151f0bb410f72372694146ef1c3bce494e9a914ec3ac7e"
     },
     {
       "path": "scripts/build.mjs",
@@ -128,8 +128,8 @@
     },
     {
       "path": "src/api-read.ts",
-      "bytes": 3242,
-      "sha256": "917286fdf16c8a58a670c45d19d52a9524706dc908d1c6c930a7ec5a6146dbbd"
+      "bytes": 3599,
+      "sha256": "1ccf144dc7ad56c5151afb1769fcd9e7827499c7c949813edec157bbeb041cfe"
     },
     {
       "path": "src/avatar-crop.ts",
@@ -163,13 +163,13 @@
     },
     {
       "path": "src/cloud-store.mjs",
-      "bytes": 3431,
-      "sha256": "22204063f27369d20c9666ad37c5a0e15aaaf31c90f5a5de8465cb619da59e6b"
+      "bytes": 4400,
+      "sha256": "237cb789619c11b5b19745250410220af30fe21de8b81f7be6f4cd8710b573ec"
     },
     {
       "path": "src/core.mjs",
-      "bytes": 22310,
-      "sha256": "3c13c929dc079463cf01062cd7805699b12c4668884518945e51cafc27955bb1"
+      "bytes": 24085,
+      "sha256": "5dced0d636aa23b9110051587c042cddd55702cc9a59eaf68a150b8762579020"
     },
     {
       "path": "src/diary-card.tsx",
@@ -178,13 +178,13 @@
     },
     {
       "path": "src/diary-request.ts",
-      "bytes": 954,
-      "sha256": "e25e45a7c0ad952bf0ce0953d94fc18c106d8c5be6d945e0c56aa5f81eaf32c5"
+      "bytes": 1323,
+      "sha256": "889e63442a422bdede8c4090ae852b129404cb5f6266ca0ae6f4dbe5167b1f78"
     },
     {
       "path": "src/diary.tsx",
-      "bytes": 44618,
-      "sha256": "2e8f481075418eee748cc053389f7989bfee65b8395c66794ac379734827086f"
+      "bytes": 48094,
+      "sha256": "3dc1f6c0c1d7e38cee6822fda2d09ea7e230d3aeb38121ec93b3dfba3d7b66ed"
     },
     {
       "path": "src/drafts.ts",
@@ -227,9 +227,14 @@
       "sha256": "71ceb4affd679736c78053cbc977a7bacfd59deac5bb769332b862a4825f2204"
     },
     {
+      "path": "src/local-cache.ts",
+      "bytes": 5817,
+      "sha256": "974704f87a2be543e9526f4bac07b205600a4b28ef71438e2082629ebe85ebdb"
+    },
+    {
       "path": "src/main.tsx",
-      "bytes": 11146,
-      "sha256": "f2ea6122ff1ccec62fd53a6aba207eda92b1173d5eda6f150b93a5c293a25543"
+      "bytes": 12174,
+      "sha256": "37a0736e76470c7917f095eabf6d1c09df3f9362c12ef0a95f36b8d0ef24c258"
     },
     {
       "path": "src/photo-cleanup.mjs",
@@ -247,6 +252,11 @@
       "sha256": "22364b57cc3e9ba335e970913ca086d58091926586ba586515685ce804e5ca9d"
     },
     {
+      "path": "src/read-queue.ts",
+      "bytes": 1728,
+      "sha256": "48be64d63b6fab8f83378a591bc6347b9028b149764b1fdcc8b031e4be8f5bfe"
+    },
+    {
       "path": "src/record-pages.mjs",
       "bytes": 2177,
       "sha256": "c9fc5a0d8471fc84b0c66f88dce2548412731dd40fd3c8554c870dd1c4485165"
@@ -258,8 +268,8 @@
     },
     {
       "path": "src/retry-image.tsx",
-      "bytes": 1443,
-      "sha256": "7ebb2516f65012e4b48da84719ec565159c3545ca3e1606b8a178c198b0f1ab4"
+      "bytes": 2478,
+      "sha256": "c5622f1c26710da723169ce461b11d2dc8d505e9e643b4c08569d13f16e68142"
     },
     {
       "path": "src/setup-token.ts",
@@ -283,8 +293,8 @@
     },
     {
       "path": "tests/automatic-read.test.mjs",
-      "bytes": 3448,
-      "sha256": "f1fa6bba546fb40df9c4931f6403a695ccf15a4cbccd1e325ab613e7b6cb3c9d"
+      "bytes": 4046,
+      "sha256": "4b62a1bc5a30a915166add086e5443d807ca1f8711cdecd33a141a97a768877c"
     },
     {
       "path": "tests/avatars.test.mjs",
@@ -298,8 +308,8 @@
     },
     {
       "path": "tests/card-stability.test.mjs",
-      "bytes": 3867,
-      "sha256": "975552808e676e7dbfe69bd4fdde40d4956684cb0b97ba7dee739d6e72779134"
+      "bytes": 4780,
+      "sha256": "e04ddf71ac1e75b68f784f87b6030bd6fc7104b662a249c8cf6442f181ad2ab6"
     },
     {
       "path": "tests/clock-links.test.mjs",
@@ -313,8 +323,8 @@
     },
     {
       "path": "tests/cloud-store.test.mjs",
-      "bytes": 2318,
-      "sha256": "6e7039f400eb08a43d8b5ba2f64eef3e5f9e1f906b0a57e51f67a9e8fc870d87"
+      "bytes": 2859,
+      "sha256": "60edc483be8a8cb74c45c9cdc7ecd149ba70d078c552906053b82794e11fa746"
     },
     {
       "path": "tests/cloudbase-core.test.mjs",
@@ -342,14 +352,19 @@
       "sha256": "c5713649259aa0a23c45e99a0f02b088098d550464041733f7804a066847228c"
     },
     {
+      "path": "tests/local-cache.test.mjs",
+      "bytes": 4474,
+      "sha256": "923601fd644eaa48d96688fde2204e844f47d5013f197e2e6a4577905bd44425"
+    },
+    {
       "path": "tests/memories-activity.test.mjs",
       "bytes": 6417,
       "sha256": "ba2f473fea44064b81f65c8af267d59f30d0911f080b67cfcb46429fd3e13c34"
     },
     {
       "path": "tests/memory-ui.test.mjs",
-      "bytes": 5764,
-      "sha256": "1acb5f1bf8fef7b464798505e210618a0d6d1aeb1d4c61f8e7d30e628b92d758"
+      "bytes": 6281,
+      "sha256": "5a301b40064a6d51dd9a6fbbd760b8d9ab4eb1d863a47a669428af6f2b6ccaa0"
     },
     {
       "path": "tests/opening.test.mjs",
@@ -370,6 +385,11 @@
       "path": "tests/photo-maintenance.test.mjs",
       "bytes": 1543,
       "sha256": "c366203311f0ac390bc68e27e9ee754fb0eac2a7d241822dda17248a85ca3011"
+    },
+    {
+      "path": "tests/read-queue.test.mjs",
+      "bytes": 1782,
+      "sha256": "4dd2370898284c863c49892fd18151f7c3cf35710b750db8f4b1a624777b280e"
     },
     {
       "path": "tests/reading-experience.test.mjs",

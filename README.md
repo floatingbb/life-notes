@@ -93,7 +93,7 @@
 
 首页的两个时钟显示部署者配置的固定地点，而不是随查看者所在地变化；会显示日期，并按所选时区处理夏令时。太阳和月亮表示大致昼夜，不是天气或实际日出日落预报。
 
-点首页的刷新按钮可重新读取记录。网站功能更新通常需要重新加载网页。页面可见时约每分钟轻量检查新分享和收到的新回复，返回页面时也会检查；提示不会自动刷新正在阅读的列表。
+点首页的刷新按钮可重新读取记录。网站功能更新通常需要重新加载网页。首次联网读取日记或点首页刷新时检查新分享和新评论，缓存可直接复用，点刷新同步最新内容。
 
 ### 4. 写一则日记
 
@@ -233,7 +233,7 @@ PDF 导出的是**当前账号有权查看的全部未收起记录**，JSON 还�
 | 换设备会丢内容吗？ | 已保存的内容在云端；用同一身份进入即可查看，但页面需要刷新 |
 | 添加桌面图标时名字能改吗？ | 可以，只改自己手机上的图标名称 |
 | 家人发了内容为什么没变化？ | 页面会提示新分享和新回复，点击查看；也可手动刷新首页 |
-| 新分享和新回复会提醒吗？ | 页面可见时约每分钟、返回页面时检查新分享及自己发布或评论过的帖子的新评论；使用站内提示，不发送微信或手机推送，也不向家人发送已读回执。首次启用从当前建立提示基准 |
+| 新分享和新回复会提醒吗？ | 首次联网读取日记或点首页刷新时检查新分享及自己发布或评论过的帖子的新评论；使用站内提示，不发送微信或手机推送，也不向家人发送已读回执。首次启用从当前建立提示基准 |
 | 抱抱有几个、谁点的能看到吗？ | 当前只显示是否有拥抱和自己是否点过，不显示人数或名单 |
 | 保存失败怎么办？ | 先保留文字和原照片，不要立即刷新；检查网络、登录状态和提示，再重试 |
 | 照片不能选择或读取？ | 大于 25MB 或浏览器不能解码时可能失败，尝试 JPG、PNG 或裁剪后的照片 |
@@ -244,7 +244,7 @@ PDF 导出的是**当前账号有权查看的全部未收起记录**，JSON 还�
 
 ## 当前限制
 
-- 需要联网；没有离线使用、语音或视频。
+- 已缓存内容可复用，发布、同步和重新验证账号需要联网；暂不支持语音或视频。
 - 没有手机推送、微信通知、自动刷新当前阅读内容或抱抱人数显示；新分享和自己发布或评论过的帖子的新评论使用可关闭的站内提示。
 - 留言暂不提供单独编辑、单独删除或楼中楼回复。
 - 新版 JSON 可恢复本人记录，导入后仅自己可见；PDF 适合阅读，不能作为恢复文件。旧版缺少账号标识的 JSON 需先从新版重新导出。
@@ -338,7 +338,7 @@ MIT 许可，第三方依赖保留各自许可。
 3. 日记日期、年份和月份筛选统一按中国时间；双地时钟依然按各自的时区显示。
 4. 回忆中可按完整历史月份、家人、正文关键词查找，支持组合「只看我的收藏」；收藏跨设备保存在本人账号里，其他家人不会看到你的收藏列表。
 5. 图片失败时点「重新加载这张」，只重试该图片。较慢的读取会说明正在等待或重试，已有内容继续保留。
-6. 第一次启用新内容提示时从当下建立基准，不把全部历史当作未读。以后页面可见时约每分钟、返回页面时轻量检查；内容包括有权看到的新分享和其他人给自己发布或评论过的帖子的新评论。
+6. 第一次启用新内容提示时从当下建立基准，不把全部历史当作未读。以后首次联网读取日记或点首页刷新时检查，内容包括有权看到的新分享和其他人给自己发布或评论过的帖子的新评论。
 7. 提示中的「有空看看」会列出最近30项，可打开较早的帖子；点开帖子并成功加载后自动清除这篇已有的提示，已读状态同步到同一账号的其他设备；「这些提示我看过了」可一次清除当前账号截至本次检查的全部提示，不删除日记，也不向家人发送已读回执。之后新到的内容仍会继续提示。
 
 ---
@@ -383,7 +383,7 @@ The same link can be used after changing devices or clearing browser login data.
 
 ### Notifications, permissions, and recovery
 
-In-app checks run approximately once per minute while the page is visible and when returning to it. They cover new visible shares and new comments on threads you authored or participated in. They do not interrupt reading by refreshing the current list, send lock-screen/WeChat notifications, or expose read receipts to family members. Successfully opening a notified post clears its loaded notices; read state synchronizes for that identity.
+In-app activity is included with an initial network opening or an explicit home refresh. Cached openings reuse the saved activity summary. They cover new visible shares and new comments on threads you authored or participated in. They do not interrupt reading by refreshing the current list, send lock-screen/WeChat notifications, or expose read receipts to family members. Successfully opening a notified post clears its loaded notices; read state synchronizes for that identity.
 
 Comments and images follow the original entry's visibility. Administrators are also subject to entry visibility in the journal UI. Private nicknames and favorite lists belong to the viewing member.
 
@@ -424,7 +424,7 @@ Follow the [deployment guide](docs/DEPLOYMENT.md) for exact variables and steps.
 
 ### Limits and security
 
-- Network access is required. There is no offline mode, voice/video, or mobile push delivery.
+- Cached content can be reused locally. Publishing, synchronization, and identity revalidation require a network connection. Voice/video and mobile push delivery are not supported.
 - Comments cannot currently be edited or deleted individually, and there are no nested replies.
 - Hugs do not display a count or list of members.
 - There is no self-service administrator password recovery. Maintain your own credentials and backups.
@@ -434,3 +434,19 @@ Follow the [deployment guide](docs/DEPLOYMENT.md) for exact variables and steps.
 - Keep real invitation links, configuration, photos, and backups out of public files and Git history.
 
 Tests use synthetic data, not a live family instance. Code uses the [MIT License](LICENSE); third-party dependencies retain their licenses. Detailed documentation is currently Chinese: [user guide](docs/USER_GUIDE.md), [privacy](docs/PRIVACY.md), and [security boundaries](SECURITY.md).
+
+## 本机缓存与同步
+
+浏览器按账号保存已加载的日记、留言和照片，合计上限 50 MB，最多保留 7 天，超过后清理最旧内容。同一浏览器最近 15 分钟验证过的账号可直接打开缓存；超过后先联网核对账号，验证成功再显示缓存。新消息和别人修改的内容通过首页刷新同步。
+
+在「我们 → 本机缓存」点「清除本机缓存」可删除下载副本，未发布草稿继续保留。退出账号、使用另一位家人的专属链接登录或服务端确认登录失效时会清除缓存。旧的本机副本可能暂时保留已经撤销分享的内容，服务器会在新的读写请求中核对权限。缓存会占手机浏览器空间，浏览器也可能自动清理，重要内容请另做备份。
+
+连续浏览帖子时，已读提示先在本机消失，约 15 秒后合并提交到云端；离开页面时也尝试提交。网络中断会保留待同步状态，下次打开或点刷新时继续提交。已读同步期间，其他设备可能短暂显示原提醒。
+
+### Local cache and fewer requests
+
+The browser keeps account-separated journal and photo copies with a 50 MB application limit and a seven-day expiry. A recently verified account can reuse its opening cache for fifteen minutes. After that, the app checks the signed-in identity before displaying cached content. Use the home refresh button for the latest shared content.
+
+Use **Us → Local cache → Clear local cache** to remove downloaded copies while keeping unsent drafts. Signing out or switching identities clears the private cache. Cached copies can temporarily retain older sharing permissions or a revoked account's content until revalidation, and browser storage may be evicted. Export a separate backup for long-term retention.
+
+Opening data and activity share one request, and related post metadata is fetched in a batch. Read notices disappear locally immediately, then synchronize in account-specific batches after about fifteen seconds or when leaving the page. Failed read-state updates are kept for the next opening or manual refresh.

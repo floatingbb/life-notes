@@ -1,3 +1,4 @@
+import {clearLocalCache} from './local-cache';
 export type ReadProgress={phase:'loading'|'slow'|'retry'|'done',attempt:number};
 export function readProgressText(p:ReadProgress){return p.phase==='retry'?`连接暂时不稳定，正在第 ${p.attempt} 次尝试…`:p.phase==='slow'?'读取比平时慢一些，请稍候；当前内容和输入会保留。':p.phase==='done'?'':'正在读取日记…'}
 type Wait=(ms:number)=>Promise<void>;
@@ -21,5 +22,11 @@ export function createApiReader(options:{fetch?:typeof fetch,wait?:Wait,timeoutM
  }
  return function readJson(url:string,onProgress?:(p:ReadProgress)=>void){if(onProgress){if(!listeners.has(url))listeners.set(url,new Set());listeners.get(url)!.add(onProgress)}const existing=pending.get(url);if(existing)return existing;const task=run(url).finally(()=>{emit(url,{phase:'done',attempt:0});pending.delete(url);listeners.delete(url)});pending.set(url,task);return task};
 }
-// Only coalesce requests while they are in flight. Never store private diary data.
-export const readJson=createApiReader();
+// This reader coalesces network requests. Account-scoped persistence lives in local-cache.
+const networkReader=createApiReader();
+export async function readJson(url:string,onProgress?:(p:ReadProgress)=>void){
+ try{return await networkReader(url,onProgress)}catch(error:any){
+  if(error.status===401){await clearLocalCache();if(typeof window!=='undefined')window.dispatchEvent(new Event('our-days-session-ended'))}
+  throw error;
+ }
+}

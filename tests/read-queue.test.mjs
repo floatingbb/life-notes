@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+const storage=new Map();globalThis.localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
+const built=await build({entryPoints:['src/read-queue.ts'],bundle:true,platform:'node',format:'esm',write:false});
+const {createReadQueue}=await import('data:text/javascript;base64,'+Buffer.from(built.outputFiles[0].text).toString('base64'));
+const calls=[];let release,fail=false;
+const queue=createReadQueue('one',async payload=>{calls.push(payload);if(fail)throw Error('offline');if(release===null)await new Promise(resolve=>release=resolve);return {ok:true}},()=>{},()=>{});
+const at=n=>'2026-01-01T00:00:'+String(n).padStart(2,'0')+'.000Z';
+queue.add('a',at(1));queue.add('b',at(2));queue.add('a',at(3));release=null;
+const flushing=queue.flush();queue.add('a',at(4));const duplicate=queue.flush();release();await Promise.all([flushing,duplicate]);
+assert.equal(calls.length,1);assert.equal(calls[0].entries.length,2);assert.equal(calls[0].entries.find(e=>e.entry==='a').until,at(3));assert.equal(queue.covers('a',at(4)),true,'A newer read added during an in-flight batch survives');
+fail=true;await queue.flush();queue.stop();
+const restored=createReadQueue('one',async payload=>{calls.push(payload);return {ok:true}},()=>{},()=>{});assert.equal(restored.covers('a',at(4)),true,'Failed writes persist across reopening');await restored.flush();assert.equal(restored.covers('a',at(4)),false);
+const other=createReadQueue('two',async()=>({ok:true}),()=>{},()=>{});assert.equal(other.covers('a',at(4)),false);queue.stop();restored.stop();other.stop();
+console.log('PASS: reads batch by account, coalesce duplicates, preserve concurrent later reads, and persist failures for explicit retry.');

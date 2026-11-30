@@ -24,3 +24,5 @@ assert.equal((await req('diary',{action:'activitySeen',entry:'a',until:'2999-01-
 await req('diary',{action:'activitySeen',until:at(40)});assert.equal((await(await req('diary?view=activity')).json()).newReplies,0);
 assert.deepEqual((await store.get('activity/owner')).entrySeen,{},'Obsolete per-thread cutoffs are pruned when clearing all');
 console.log('PASS: per-thread automatic reads persist, preserve unseen threads and future arrivals, cover more than 30 notices, reject invalid reads, and never rewind other-device state.');
+
+await store.set("activity/owner",{seenAt:at(0)});const batch=await(await req("diary",{action:"activitySeenBatch",entries:[{entry:"a",until:at(33)},{entry:"b",until:at(35)},{entry:"missing",until:at(35)}]})).json();assert.equal(batch.newReplies,1);assert.equal(batch.items[0].id,"new");assert.equal((await req("diary",{action:"activitySeenBatch",entries:[{entry:"a",until:"2999-01-01T00:00:00Z"}]})).status,400);const combined=await(await req("diary?bootstrap=1&activity=1")).json();assert.equal(combined.authenticated,true);assert.equal(combined.activity.newReplies,1);assert.ok(combined.readAt);
