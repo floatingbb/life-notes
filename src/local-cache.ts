@@ -18,10 +18,11 @@ async function read(path:string){
   const cache=await cacheFor(id),response=await cache.match(key(path));
   if(!response)return null;
   if(Date.now()-Number(response.headers.get('x-saved-at'))>MAX_AGE){await cache.delete(key(path));return null}
+  const copy=response.clone();
   writes=writes.catch(()=>{}).then(async()=>{
    if(version!==generation||id!==activeCacheAccount())return;
    const headers=new Headers(response.headers);headers.set('x-last-used',String(Date.now()));
-   await cache.put(key(path),new Response(response.clone().body,{headers}));
+   await cache.put(key(path),new Response(copy.body,{headers}));
   }).catch(()=>{});
   return response;
  }catch{return null}
@@ -91,7 +92,34 @@ export async function invalidateJournalCache(){
  const id=activeCacheAccount();
  generation++;
  await writes.catch(()=>{});
- if(id&&supported())try{await(await cacheFor(id)).delete(key('opening'))}catch{}
+ if(id&&supported())try{
+  const cache=await cacheFor(id);
+  for(const request of await cache.keys())if(request.url===key('opening')||isMemoryKey(request.url))await cache.delete(request);
+ }catch{}
+ if(typeof window!=='undefined')window.dispatchEvent(new Event('our-days-journal-changed'));
+}
+const MEMORY_AGE=15*60000;
+function isMemoryKey(url:string){return decodeURIComponent(new URL(url).pathname).startsWith('/__ourdays_cache__/memory:')}
+export function cacheGeneration(){return generation}
+export async function readMemoryCache(query:string,viewer:string){
+ if(activeCacheAccount()!==viewer)return null;
+ const cached=await read('memory:'+query);
+ if(!cached||Date.now()-Number(cached.headers.get('x-saved-at'))>MEMORY_AGE)return null;
+ try{const data=await cached.json();return data.me===viewer?data:null}catch{return null}
+}
+export async function rememberMemory(query:string,viewer:string,data:any,version:number){
+ if(activeCacheAccount()!==viewer||data.me!==viewer||version!==generation)return;
+ await save('memory:'+query,JSON.stringify(data),'application/json');
+}
+export async function invalidateMemoryCache(){
+ generation++;
+ await writes.catch(()=>{});
+ const id=activeCacheAccount();
+ if(!id||!supported())return;
+ try{
+  const cache=await cacheFor(id);
+  for(const request of await cache.keys())if(isMemoryKey(request.url))await cache.delete(request);
+ }catch{}
 }
 export async function removeCachedPhotos(){
  generation++;photos.clear();await writes.catch(()=>{});

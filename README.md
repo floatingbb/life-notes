@@ -450,3 +450,13 @@ The browser keeps account-separated journal and photo copies with a 50 MB applic
 Use **Us → Local cache → Clear local cache** to remove downloaded copies while keeping unsent drafts. Signing out or switching identities clears the private cache. Cached copies can temporarily retain older sharing permissions or a revoked account's content until revalidation, and browser storage may be evicted. Export a separate backup for long-term retention.
 
 Opening data and activity share one request, and related post metadata is fetched in a batch. Read notices disappear locally immediately, then synchronize in account-specific batches after about fifteen seconds or when leaving the page. Failed read-state updates are kept for the next opening or manual refresh.
+
+## 回忆搜索与筛选缓存
+
+输入关键词后点「搜索」或按回车查询。月份、家人和收藏筛选仍可直接选择。相同条件和翻页结果按账号缓存 15 分钟，再次选择会复用结果。缓存命中时页面有提示，点「刷新回忆」可重新查询全部历史。回忆缓存与日记和照片共用 50 MB 本机上限，可在「我们 → 本机缓存」清除。
+
+发帖、留言、修改收藏等操作成功后会使旧筛选缓存失效。其他设备发布的新内容通过「刷新回忆」同步，缓存结果可能暂时显示旧内容。
+
+### Memory search and filter cache
+
+Enter a keyword and press **Search** or Enter. Recent results for the same month, person, favorites, keyword and page are reused for fifteen minutes within the same account. **Refresh memories** bypasses and clears saved memory results. This cache shares the existing 50 MB limit, and successful journal mutations invalidate saved results.

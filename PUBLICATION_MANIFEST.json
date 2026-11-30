@@ -58,8 +58,8 @@
     },
     {
       "path": "docs/DEPLOYMENT.md",
-      "bytes": 8534,
-      "sha256": "4bf7769e65feee902b0cc91852a08154183aba79ca23a4fee2b08dc130f4d58b"
+      "bytes": 9027,
+      "sha256": "c34a2af423c875f76bbe90e469186748cbf750a3f452874713665de62d8d911b"
     },
     {
       "path": "docs/PRIVACY_AUDIT.md",
@@ -73,8 +73,8 @@
     },
     {
       "path": "docs/USER_GUIDE.md",
-      "bytes": 13468,
-      "sha256": "9bd5d44beb0d2ee8284620536c0c2cfbcce6ce237596e9012f19bec5f3d2caed"
+      "bytes": 14063,
+      "sha256": "ed5cea3332b22cf1b63a109e8ade9d1139643822d28c2a69cf9c4a049c55049f"
     },
     {
       "path": "LICENSE",
@@ -98,13 +98,13 @@
     },
     {
       "path": "public/index.html",
-      "bytes": 676,
-      "sha256": "ded0e514b218e1f39e0055f908d6e2e2e8f400ad5e68ef4fd926f0ea5c3e03ec"
+      "bytes": 680,
+      "sha256": "03fb7baf5d093986fa5ec26e7a1410f11b5ddc4cd3d8deb93d6defe83804f11a"
     },
     {
       "path": "README.md",
-      "bytes": 32324,
-      "sha256": "cb2529071f06a0702c151f0bb410f72372694146ef1c3bce494e9a914ec3ac7e"
+      "bytes": 33296,
+      "sha256": "ae06f69a7232a34bc2296496bba61a3ed95a9c8969feda04f2dd197dd03c7cf6"
     },
     {
       "path": "scripts/build.mjs",
@@ -183,8 +183,8 @@
     },
     {
       "path": "src/diary.tsx",
-      "bytes": 48094,
-      "sha256": "3dc1f6c0c1d7e38cee6822fda2d09ea7e230d3aeb38121ec93b3dfba3d7b66ed"
+      "bytes": 50427,
+      "sha256": "7d8868eea112bc17b4acc121d4ddf3e43e8eb9b7948da4cfabc2944e4f0118cd"
     },
     {
       "path": "src/drafts.ts",
@@ -228,8 +228,8 @@
     },
     {
       "path": "src/local-cache.ts",
-      "bytes": 5817,
-      "sha256": "974704f87a2be543e9526f4bac07b205600a4b28ef71438e2082629ebe85ebdb"
+      "bytes": 7135,
+      "sha256": "74e43287771083eac8a65ee5db0890c082c0795ed168e106daf70bd4a01d684e"
     },
     {
       "path": "src/main.tsx",
@@ -283,8 +283,8 @@
     },
     {
       "path": "src/style.css",
-      "bytes": 43322,
-      "sha256": "139bc063f41c19d4a44c48b4a2ef30d6d492165bcfa08c9cc2a77cd40364120d"
+      "bytes": 43568,
+      "sha256": "a3857d25b37b81172cee09002cc3fc752e1062ae885a731f817ab9496e58bd0f"
     },
     {
       "path": "tests/api-read.test.mjs",
@@ -353,8 +353,8 @@
     },
     {
       "path": "tests/local-cache.test.mjs",
-      "bytes": 4474,
-      "sha256": "923601fd644eaa48d96688fde2204e844f47d5013f197e2e6a4577905bd44425"
+      "bytes": 5683,
+      "sha256": "16db8da01c2db0e39369bee913d1a73afb9b62e0db8f4f2faa847bad8e26b7b9"
     },
     {
       "path": "tests/memories-activity.test.mjs",
@@ -363,8 +363,8 @@
     },
     {
       "path": "tests/memory-ui.test.mjs",
-      "bytes": 6281,
-      "sha256": "5a301b40064a6d51dd9a6fbbd760b8d9ab4eb1d863a47a669428af6f2b6ccaa0"
+      "bytes": 7300,
+      "sha256": "3293f4d4136a7e584fb56a7f12eac8c8ffc8ed3e11bcc9b105d026c5731f37b4"
     },
     {
       "path": "tests/opening.test.mjs",
@@ -393,8 +393,8 @@
     },
     {
       "path": "tests/reading-experience.test.mjs",
-      "bytes": 5599,
-      "sha256": "af677ec297624f08403f8de8257dc1a522e05b47d9f4f4dc0206e68a6efc778e"
+      "bytes": 5743,
+      "sha256": "371a7ba46909d14a336d032143a049c509c6d9da598d03c63f9defc20b9e220c"
     },
     {
       "path": "tests/recycle-bin.test.mjs",
