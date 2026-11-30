@@ -1,5 +1,9 @@
 # 日子之间 · Life Notes
 
+[中文](#中文) | [English](#english)
+
+<a id="中文"></a>
+
 **为异地家人设计的私密生活日记：各自过日子，也在这里相遇。**
 
 可以写几句话、分享照片、给家人留个拥抱，也可以把一段心情先留给自己。没有打卡和已读提醒，不要求及时回复。
@@ -336,3 +340,97 @@ MIT 许可，第三方依赖保留各自许可。
 5. 图片失败时点「重新加载这张」，只重试该图片。较慢的读取会说明正在等待或重试，已有内容继续保留。
 6. 第一次启用新内容提示时从当下建立基准，不把全部历史当作未读。以后页面可见时约每分钟、返回页面时轻量检查；内容包括有权看到的新分享和其他人给自己发布或评论过的帖子的新评论。
 7. 提示中的「有空看看」会列出最近30项，可打开较早的帖子；点开帖子并成功加载后自动清除这篇已有的提示，已读状态同步到同一账号的其他设备；「这些提示我看过了」可一次清除当前账号截至本次检查的全部提示，不删除日记，也不向家人发送已读回执。之后新到的内容仍会继续提示。
+
+---
+
+## English
+
+### Life Notes · Our Days
+
+A private family journal for people living apart: share everyday moments without expecting an immediate reply. Write a few lines, post photos, leave a hug, or keep an entry to yourself.
+
+This is a mobile-friendly **web application**, not a native WeChat mini program. Family members enter through individual invitation links sent privately by the administrator; they do not need ChatGPT, GitHub, or Tencent Cloud accounts.
+
+The repository is an independent deployment template. It does not contain a family's entries, photos, invitation links, production URL, cloud credentials, or a default administrator password.
+
+### Features
+
+| Area | Capabilities |
+| --- | --- |
+| Entries | Text up to 5,000 characters, or photo-only posts; up to 3 compressed photos per entry |
+| Visibility | Private to the author, shared with the whole family, or shared with selected members; enforced server-side |
+| Responses | Hugs only, comments welcome, or advice welcome; comments may include one image |
+| Browsing | All visible entries, other family members' shares, or your own entries; photo viewer and paginated history |
+| Memories | Month, author, full-history text, and personal-favorite filters; random selection from currently displayed matches |
+| Personal profiles | Names, cropped avatars, and private nicknames for other members |
+| Recovery | Edit your entries, move them to your recycle bin, restore, or confirm permanent deletion |
+| Exports | PDF reading album and JSON backup, including supported entry and comment images |
+| Access | Invite members, retrieve saved links, rotate links, or revoke access |
+| Reading comfort | Two configured time-zone clocks, large-text mode, and in-app new-content notices |
+
+Saved entries and profile information can be used across devices under the same identity. Drafts and large-text preferences remain local to the current device/browser. Photos are compressed and are not an original-photo backup.
+
+### Family member quick start
+
+1. Open the complete personal invitation link provided by your administrator. Keep it private: it represents your identity.
+2. Use “记一刻” (Record a moment) to write or add photos.
+3. Select visibility; new entries default to **private**.
+4. Choose whether to accept only hugs, comments, or advice, then save. Wait for the success message.
+5. Browse family entries, leave permitted responses, or use “回忆” (Memories) to find earlier moments.
+6. Use “我们” (Us) for your profile, personal nicknames, exports, JSON restore, and recycle bin.
+
+The same link can be used after changing devices or clearing browser login data. Add the site to your home screen through your browser if desired; the shortcut name does not change your account name.
+
+### Notifications, permissions, and recovery
+
+In-app checks run approximately once per minute while the page is visible and when returning to it. They cover new visible shares and new comments on threads you authored or participated in. They do not interrupt reading by refreshing the current list, send lock-screen/WeChat notifications, or expose read receipts to family members. Successfully opening a notified post clears its loaded notices; read state synchronizes for that identity.
+
+Comments and images follow the original entry's visibility. Administrators are also subject to entry visibility in the journal UI. Private nicknames and favorite lists belong to the viewing member.
+
+Moving an entry to the recycle bin hides it from other members and memories. Restoring reinstates its previous sharing scope. Confirmed permanent deletion removes its journal data and cleans up unreferenced photos; failed photo cleanup can be retried.
+
+PDF exports are for reading, not restoration. JSON exports also include the owner's recycle bin; supported personal backups can be previewed and restored to that same identity as private entries without overwriting existing content. Keep exported family material private. See [backup and recovery](docs/BACKUP_AND_RESTORE.md).
+
+### Deploy your own instance
+
+Stack: **React, TypeScript, Node.js cloud functions, CloudBase PostgreSQL, and a private pgstore image bucket**. The browser calls the same-origin `/api`; backend credentials belong only in server configuration.
+
+Requires **Node.js 22.13 or later**:
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run check:privacy
+npm run build
+```
+
+Build output:
+
+| Path | Purpose |
+| --- | --- |
+| `dist/public/` | Static frontend |
+| `dist/cloudfunctions/our-days-api/` | Cloud function; entry point `index.main` |
+
+These commands and GitHub Actions checks do **not** deploy the site, create cloud resources, or run database migrations.
+
+1. Create your own CloudBase PostgreSQL environment and apply the empty-database migrations.
+2. Create your own private image bucket.
+3. Configure your site origin, cloud environment/region, backend API key, random session secret, and initialization token.
+4. Deploy the frontend and function, with HTTPS and same-origin API routing.
+5. Use your initialization link to set an administrator password of at least 12 characters.
+6. Generate a separate invitation link for each member; an instance supports up to 30 active members including the administrator.
+
+Follow the [deployment guide](docs/DEPLOYMENT.md) for exact variables and steps. Placeholder URLs do not provide a working instance. GitHub Pages alone cannot provide the required backend or permissions. Edit `src/site-config.ts` to configure the two displayed locations and time zones, then rebuild and deploy. Journal date/month grouping uses China time.
+
+### Limits and security
+
+- Network access is required. There is no offline mode, voice/video, or mobile push delivery.
+- Comments cannot currently be edited or deleted individually, and there are no nested replies.
+- Hugs do not display a count or list of members.
+- There is no self-service administrator password recovery. Maintain your own credentials and backups.
+- Save retries avoid duplicate publication; concurrent edits preserve drafts and report conflicts rather than silently overwriting newer content.
+- Service availability, capacity, and free cloud hosting are not guaranteed.
+- This is **not end-to-end encryption**: infrastructure maintainers or the cloud operator may access hosted data.
+- Keep real invitation links, configuration, photos, and backups out of public files and Git history.
+
+Tests use synthetic data, not a live family instance. Code uses the [MIT License](LICENSE); third-party dependencies retain their licenses. Detailed documentation is currently Chinese: [user guide](docs/USER_GUIDE.md), [privacy](docs/PRIVACY.md), and [security boundaries](SECURITY.md).
