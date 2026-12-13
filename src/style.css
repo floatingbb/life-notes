@@ -101,3 +101,11 @@ html[data-large-type="true"] .clocks .clock-place,html[data-large-type="true"] .
  main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
  textarea{min-height:96px}
 }
+
+.local-album{padding:12px 16px;background:var(--paper,#fffdf8);border:1px solid var(--line,#ddd);border-radius:18px;margin:14px 0;color:inherit}
+.local-album summary{cursor:pointer;font-weight:600;line-height:44px}
+.local-album div{display:flex;gap:8px;flex-wrap:wrap}
+.local-album p{line-height:1.7;font-size:.9em}
+.local-album button,.local-album select,.photos button.tap-photo,.memory button.tap-photo,.tap-photo{position:static;min-height:44px;font:inherit;background:#edf1e8;color:#41543f;border:0;border-radius:12px;padding:10px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.local-album section button{width:100%;text-align:left;background:transparent;border-bottom:1px solid #dedfd7}
+.local-album strong{display:block;margin-top:15px}
