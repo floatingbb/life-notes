@@ -82,3 +82,22 @@ html[data-large-type="true"] .clocks .clock-place,html[data-large-type="true"] .
 @media(max-width:700px){.home-quick h1{font-size:1.55rem}.home-quick p{font-size:.8rem}.memory-filters{display:grid;grid-template-columns:1fr 1fr}.memory-filters label:first-child{grid-column:1/-1}.memory-filters input[type=search]{width:100%}.memory-filters select{width:100%;min-width:0}.activity-notice{padding:12px;align-items:flex-start;flex-direction:column}.activity-notice .outline{align-self:flex-end}.photos .retry-image{min-height:115px}}
 
 .memory-search{display:flex;flex-direction:column;gap:5px;min-width:0}.memory-search-row{display:flex;align-items:stretch;gap:8px}.memory-search-row input{flex:1;min-width:0;width:100%}.memory-search-row button{flex-shrink:0;white-space:nowrap}
+
+/* Touch targets and keyboard-safe scrolling */
+@media(max-width:760px){
+ html{scroll-padding-block:72px 96px}
+ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,select{font-size:16px!important;max-width:100%;scroll-margin-block:76px}
+ button,a[href],summary{touch-action:manipulation}
+ :is(button,a,input,textarea,select,summary):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+ dialog,.modal{overscroll-behavior:contain;scroll-padding-block:60px 90px;overflow-wrap:anywhere}
+ dialog[open]{max-width:calc(100vw - 20px);max-height:calc(100dvh - 24px);overflow-y:auto}
+.mobile-nav{padding-bottom:max(8px,env(safe-area-inset-bottom));box-sizing:content-box}
+ .mobile-nav button,.mobile-nav a,.modal-close,.viewer-close,.member-actions button,.crop-actions button,.memory-filters button{min-height:44px}
+ .modal-close,.viewer-close{min-width:44px}
+ .modal-backdrop{align-items:flex-end;padding:0;overscroll-behavior:contain}
+ .modal-backdrop .modal{width:100%;max-height:90dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+ .memory-tools,.member-actions,.memory-search-row,.crop-actions{flex-wrap:wrap;gap:8px}
+ .memory-search{min-width:0}
+ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ textarea{min-height:96px}
+}
