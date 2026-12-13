@@ -103,8 +103,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 34241,
-      "sha256": "6a6c989a96317b2570de193143eea28aaa19cd9e88a0c16e261877f25d323f31"
+      "bytes": 34541,
+      "sha256": "f519fb82c74106a39bf0917fb15dfcb2ae7d04a1694fd283423fd9cb4da8e9f6"
     },
     {
       "path": "scripts/build.mjs",
@@ -228,13 +228,13 @@
     },
     {
       "path": "src/local-cache.ts",
-      "bytes": 7135,
-      "sha256": "74e43287771083eac8a65ee5db0890c082c0795ed168e106daf70bd4a01d684e"
+      "bytes": 7226,
+      "sha256": "c948fe6d19d2a9cc421ee95f34592a4b6f4650366ce994dbe85ea5f68756d3ce"
     },
     {
       "path": "src/main.tsx",
-      "bytes": 12174,
-      "sha256": "37a0736e76470c7917f095eabf6d1c09df3f9362c12ef0a95f36b8d0ef24c258"
+      "bytes": 12498,
+      "sha256": "8fa147e8d4c51d460127e31e341f0aac72f16da415fdddafc512b9e899086aa7"
     },
     {
       "path": "src/photo-cleanup.mjs",
@@ -353,8 +353,8 @@
     },
     {
       "path": "tests/local-cache.test.mjs",
-      "bytes": 5683,
-      "sha256": "16db8da01c2db0e39369bee913d1a73afb9b62e0db8f4f2faa847bad8e26b7b9"
+      "bytes": 5855,
+      "sha256": "3d3d825a40e8365268328a1a137b1b1bcd732aa9b0e05b859c2da5e97787f0f1"
     },
     {
       "path": "tests/memories-activity.test.mjs",
