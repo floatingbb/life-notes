@@ -103,8 +103,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 33296,
-      "sha256": "ae06f69a7232a34bc2296496bba61a3ed95a9c8969feda04f2dd197dd03c7cf6"
+      "bytes": 34241,
+      "sha256": "6a6c989a96317b2570de193143eea28aaa19cd9e88a0c16e261877f25d323f31"
     },
     {
       "path": "scripts/build.mjs",
@@ -183,8 +183,8 @@
     },
     {
       "path": "src/diary.tsx",
-      "bytes": 50427,
-      "sha256": "7d8868eea112bc17b4acc121d4ddf3e43e8eb9b7948da4cfabc2944e4f0118cd"
+      "bytes": 53562,
+      "sha256": "5fd47860064d711daf677e9a62f0c9d06f9d0a7e86dcad641159836ba4c1efcc"
     },
     {
       "path": "src/drafts.ts",
@@ -268,8 +268,8 @@
     },
     {
       "path": "src/retry-image.tsx",
-      "bytes": 2478,
-      "sha256": "c5622f1c26710da723169ce461b11d2dc8d505e9e643b4c08569d13f16e68142"
+      "bytes": 3039,
+      "sha256": "d5a7d6305d941669dc2ba0d2192430864c2a98407bfb481acacd13deee81dd37"
     },
     {
       "path": "src/setup-token.ts",
@@ -283,8 +283,8 @@
     },
     {
       "path": "src/style.css",
-      "bytes": 43568,
-      "sha256": "a3857d25b37b81172cee09002cc3fc752e1062ae885a731f817ab9496e58bd0f"
+      "bytes": 45763,
+      "sha256": "7ae6c2e7df11c7742a7dba7cd52710cc3b3e10f11c14f786a62e012721ec2f25"
     },
     {
       "path": "tests/api-read.test.mjs",
@@ -308,8 +308,8 @@
     },
     {
       "path": "tests/card-stability.test.mjs",
-      "bytes": 4780,
-      "sha256": "e04ddf71ac1e75b68f784f87b6030bd6fc7104b662a249c8cf6442f181ad2ab6"
+      "bytes": 5376,
+      "sha256": "1de90df0b30cb84074b67c55a5e469463631f78d6bcd2c62d03a19b72d738d57"
     },
     {
       "path": "tests/clock-links.test.mjs",
