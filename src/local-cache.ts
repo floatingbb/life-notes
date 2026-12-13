@@ -72,11 +72,13 @@ export async function rememberOpening(data:any){
  const {fromCache,cacheSavedAt,...safe}=data;
  await save('opening',JSON.stringify(safe),'application/json');
 }
-export async function readOpeningCache(){
+export async function readOpeningCache(localOnly=false){
  const session=account(),cached=await read('opening');
  if(!session||!cached)return null;
  try{
-  if(Date.now()-session.verifiedAt>VERIFY_AGE){
+  const age=Date.now()-session.verifiedAt;
+  if(!Number.isFinite(age)||age<0||age>VERIFY_AGE){
+   if(localOnly)return null;
    const response=await fetch('/api/access',{cache:'no-store',signal:AbortSignal.timeout(12000)});
    if(!response.ok)return null;
    const access=await response.json();
