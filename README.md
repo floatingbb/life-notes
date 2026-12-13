@@ -4,13 +4,19 @@
 
 <a id="中文"></a>
 
+## 下载后直接用
+
+[下载 ZIP](https://github.com/floatingbb/life-notes/archive/refs/heads/main.zip) → 全部解压 → 用 Chrome 或 Edge 打开根目录的 **`offline.html`**。无需安装 EXE、Node.js 或配置密钥。
+
+离线版可写文字日记，点「下载日记 TXT」保存，下次用「打开 TXT」继续写。**不自动保存，TXT 未加密。** 离线版不访问云端，与家庭版数据独立。照片、邀请家人和多人同步需要[自行部署家庭版](#部署自己的版本)。
+
 **为异地家人设计的私密生活日记：各自过日子，也在这里相遇。**
 
 可以写几句话、分享照片、给家人留个拥抱，也可以把一段心情先留给自己。没有打卡和已读提醒，不要求及时回复。
 
 这是适合手机和电脑浏览器使用的网页应用，不是微信原生小程序。家庭成员不需要 ChatGPT、GitHub 或腾讯云账号，使用管理员私下发给自己的专属链接进入即可。
 
-> **源码与家庭数据分开。** 本仓库只提供通用程序、空白配置模板、合成数据测试和说明书，不包含任何家庭的账号、日记、照片、进入链接、生产网址或云凭据。下载和构建不会连接或修改其他人的在线实例。要使用它，请部署自己的版本。
+> **源码与家庭数据分开。** 本仓库提供离线文本日记、通用程序、空白配置模板、合成数据测试和说明书，不包含任何家庭的账号、日记、照片、进入链接、生产网址或云凭据。下载和构建不会连接或修改其他人的在线实例。使用家庭共享功能时，请部署自己的版本。
 
 **没有默认管理员密码，也没有可直接登录的预设站点。** 文档中的 `https://your-site.example` 只是不对应实际服务的占位示例。部署者必须填写自己的 `SITE_ORIGIN`、新环境及新密钥，生成自己的初始化令牌，并在首次进入时自行设置管理员密码。示例地址和占位环境不能直接启动后端。测试中的口令仅用于内存合成测试，不是任何家庭的登录密码。
 
@@ -28,9 +34,6 @@
 
 页面隐藏时暂停时钟，切回后立即校时。补充前后台切换测试，检查日记图片节点与活动请求。
 
-## 2026-12-12 维护记录
-
-运行项目测试，25 项均通过。核对了 PDF 和 JSON 导出文件名，保留本版原有的上海时区设置。
 
 ## 目录
 
@@ -362,6 +365,8 @@ MIT 许可，第三方依赖保留各自许可。
 ---
 
 ## English
+
+Extract the [ZIP](https://github.com/floatingbb/life-notes/archive/refs/heads/main.zip) and open `offline.html` in a desktop browser. The offline text editor does not autosave. Save your unencrypted TXT file before closing. Family sharing requires a separate deployment.
 
 ### Life Notes · Our Days
 
