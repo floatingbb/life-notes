@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>日子之间 · 离线版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6ee;color:#2b3038;font:16px/1.8 system-ui,sans-serif;--ink:#436853}main{width:min(760px,92%);margin:4vh auto 12vh}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #0002;margin-bottom:20px}h1,h2,blockquote{font-family:Georgia,"Songti SC","SimSun",serif}h1{font-size:26px}h2{line-height:1.35;font-size:clamp(24px,5vw,34px);margin:12px 0}small,a,strong{color:var(--ink)}button,input,select,textarea,label{font:inherit;color:inherit;border:1px solid #0002;background:white;border-radius:10px;min-height:44px;padding:7px 13px;max-width:100%}button,label{cursor:pointer}button:hover,label:hover{border-color:var(--ink)}button.primary,button[aria-pressed=true]{background:var(--ink);color:white}button:disabled{opacity:.46;cursor:default}input[type=search],select{flex:1;min-width:0}article{background:#ffffffdb;border:1px solid #0001;border-radius:18px;margin:16px 0;padding:clamp(16px,5vw,42px);overflow-wrap:anywhere}blockquote{margin:22px 0;padding:6px 18px;border-left:3px solid var(--ink);font-size:1.32em;color:var(--ink)}textarea{width:100%;min-height:42vh;resize:vertical;line-height:2}small{font-size:14px}p{white-space:pre-line}a{overflow-wrap:anywhere}footer{margin-top:12px}@media(max-width:520px){nav input[type=search]{flex-basis:100%}article{border-radius:12px}}@media print{nav,footer,button,header small{display:none}article{padding:0;border:0}}
+</style></head><body><main><header><h1>日子之间</h1><small>离线版 · 仅本机</small></header><p>写一页日记，下载为本机文本文件。这里不连接家庭账号，不自动保存，也不会上传。<strong>文件未加密，请保存在自己的设备里。</strong></p>
+<nav><input aria-label="日记日期" type="date" id="day"><button id="open">打开 TXT</button><input type="file" hidden id="file" accept=".txt,text/plain"><button id="clear">新的一页</button></nav>
+<article><textarea id="body" aria-label="日记正文" placeholder="今天，有什么想记下来的事？" autocomplete="off" spellcheck="false"></textarea>
+<footer><small id="count"></small><button id="save" class="primary">下载日记 TXT</button></footer><small id="msg" role="status"></small></article>
+<small>继续写时，点「打开 TXT」选择之前保存的文件。每次下载都会生成一份文件，请确认保存成功后再关闭网页。</small></main>
+<script>
+const $=id=>document.getElementById(id),body=$('body'),day=$('day');
+let dirty=false;
+function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function draw(){ $('count').textContent=Array.from(body.value).length+' 字'+(dirty?' · 未下载':'');$('save').disabled=!body.value.trim()||!day.value}
+function change(){dirty=!!body.value; $('msg').textContent='';draw()}
+function replace(){return !body.value||confirm('继续会替换当前正文。确认已经保存了吗？')}
+body.oninput=day.oninput=change;day.value=today();draw();
+$('clear').onclick=()=>{if(replace()){body.value='';day.value=today();change();body.focus()}};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async event=>{
+ const f=event.target.files[0];event.target.value='';if(!f)return;
+ if(!/\.txt$/i.test(f.name)||f.size>2000000){$('msg').textContent='请选用 2 MB 以内的 UTF-8 TXT 文件。';return}
+ try{const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());if(!replace())return;
+ body.value=text;day.value=f.name.match(/^日子之间-(\d{4}-\d{2}-\d{2})/)?.[1]||today();if(!day.value)day.value=today();dirty=false;$('msg').textContent='已打开本机文件。';draw()}
+ catch{$('msg').textContent='读取失败，请确认文件为 UTF-8 编码。'}
+};
+$('save').onclick=()=>{const a=document.createElement('a');a.download='日子之间-'+day.value+'.txt';a.href=URL.createObjectURL(new Blob(['\ufeff',body.value],{type:'text/plain;charset=utf-8'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);dirty=false;draw();$('msg').textContent='已请求下载，请检查浏览器下载记录。'};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+</script></body></html>
