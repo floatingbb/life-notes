@@ -1,7 +1,7 @@
 import {readFile,readdir} from 'node:fs/promises';
 import path from 'node:path';
 const root=process.cwd(),skip=new Set(['.git','node_modules','dist','tmp','.data','coverage']);
-const rootFiles=new Set(['README.md','LICENSE','SECURITY.md','package.json','package-lock.json','.gitignore','.gitattributes','.env.example','PUBLICATION_MANIFEST.json']);
+const rootFiles=new Set(['offline.html','README.md','LICENSE','SECURITY.md','package.json','package-lock.json','.gitignore','.gitattributes','.env.example','PUBLICATION_MANIFEST.json']);
 const findings=[];
 async function walk(directory,prefix=''){
  for(const entry of await readdir(directory,{withFileTypes:true})){
