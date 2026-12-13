@@ -363,8 +363,8 @@
     },
     {
       "path": "tests/memory-ui.test.mjs",
-      "bytes": 7300,
-      "sha256": "3293f4d4136a7e584fb56a7f12eac8c8ffc8ed3e11bcc9b105d026c5731f37b4"
+      "bytes": 7536,
+      "sha256": "2db03664b3a8af92e98d0c823eb5939726192d576657b5c9946dc68830bf94de"
     },
     {
       "path": "tests/opening.test.mjs",
