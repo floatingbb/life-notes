@@ -17,6 +17,8 @@ await local.cachedPhoto('/api/photo/example/0?revision=1');assert.equal(requests
 await local.cachedPhoto('/api/photo/example/0?revision=2');assert.equal(requests,2,'An edited image revision gets its own cache entry');
 await local.rememberAccount('two');assert.equal(await local.readOpeningCache(),null);await local.cachedPhoto('/api/photo/example/0?revision=1');assert.equal(requests,3,'Another account cannot reuse private photos');
 await local.rememberOpening(opening('two'));const session=JSON.parse(memory.get('our-days-cache-account'));memory.set('our-days-cache-account',JSON.stringify({...session,verifiedAt:Date.now()-16*60000}));
+assert.equal(await local.readOpeningCache(true),null,'Expired private content stays hidden on the cover');
+assert.equal(requests,3,'The cover does not wake the database');
 globalThis.fetch=async()=>{requests++;return Response.json({authenticated:true,me:'two'})};assert.equal((await local.readOpeningCache()).me,'two');assert.equal(requests,4,'After fifteen minutes revalidate membership without rereading the journal');
 memory.set('our-days-cache-account',JSON.stringify({...session,verifiedAt:Date.now()-16*60000}));globalThis.fetch=async()=>Response.json({authenticated:false});assert.equal(await local.readOpeningCache(),null);assert.equal(local.activeCacheAccount(),'');assert.equal(buckets.size,0,'Revoked sessions clear private copies');
 await local.rememberOpening(opening('one'));memory.set('our-days-draft-one','unsent');await local.clearLocalCache(false);assert.equal(memory.get('our-days-draft-one'),'unsent');assert.equal(local.activeCacheAccount(),'one');assert.equal(await local.readOpeningCache(),null);
