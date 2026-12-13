@@ -27,6 +27,21 @@
       "sha256": "458dfdb5b233d0ba29a9a91077dba9929f8e53cf6f8a3026599d8a399b208a08"
     },
     {
+      "path": "LICENSE",
+      "bytes": 1078,
+      "sha256": "e98bac38bc0a0cace4e9a2de2a31ce352918ff103f10ab9a376b1ae1f3f9467c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 35217,
+      "sha256": "792bf44523ed87712d80a902ba57efed9237b5d8f7153345edf34a9723a121e9"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 1199,
+      "sha256": "2fbcec13e7dff4ec2f89a7e5f690c455fdf2162ec220a99ca70343a6cc2b7771"
+    },
+    {
       "path": "cloudbase/migrations/20261001000000_family_diary.sql",
       "bytes": 434,
       "sha256": "7b0b8dbfbe148e4aa102a6a2e03679ed976bb705aecdef9d93fe8d46ad56c0be"
@@ -62,14 +77,14 @@
       "sha256": "c34a2af423c875f76bbe90e469186748cbf750a3f452874713665de62d8d911b"
     },
     {
-      "path": "docs/PRIVACY_AUDIT.md",
-      "bytes": 2218,
-      "sha256": "a2e652fa56ddda100d66bb3ced6704402bde96875e9820a679215ffb84d54bfa"
-    },
-    {
       "path": "docs/PRIVACY.md",
       "bytes": 2620,
       "sha256": "0822664d179506ed41bd5c6deeeb9b9bdca86759c657226b079fe8b9dd201d2a"
+    },
+    {
+      "path": "docs/PRIVACY_AUDIT.md",
+      "bytes": 2218,
+      "sha256": "a2e652fa56ddda100d66bb3ced6704402bde96875e9820a679215ffb84d54bfa"
     },
     {
       "path": "docs/USER_GUIDE.md",
@@ -77,9 +92,9 @@
       "sha256": "ed5cea3332b22cf1b63a109e8ade9d1139643822d28c2a69cf9c4a049c55049f"
     },
     {
-      "path": "LICENSE",
-      "bytes": 1078,
-      "sha256": "e98bac38bc0a0cace4e9a2de2a31ce352918ff103f10ab9a376b1ae1f3f9467c"
+      "path": "offline.html",
+      "bytes": 4693,
+      "sha256": "700683d0f770437f077f01cbed90e236c37c84de37d80be5e9bf51bea66d0ec5"
     },
     {
       "path": "package-lock.json",
@@ -102,29 +117,19 @@
       "sha256": "03fb7baf5d093986fa5ec26e7a1410f11b5ddc4cd3d8deb93d6defe83804f11a"
     },
     {
-      "path": "README.md",
-      "bytes": 34541,
-      "sha256": "f519fb82c74106a39bf0917fb15dfcb2ae7d04a1694fd283423fd9cb4da8e9f6"
-    },
-    {
       "path": "scripts/build.mjs",
       "bytes": 1509,
       "sha256": "10e673f0df40e97ce19ea5f52165a71d86c30067c8b544a140d936022bbfd0e4"
     },
     {
       "path": "scripts/check-privacy.mjs",
-      "bytes": 2404,
-      "sha256": "c550786d881dc18200466ce4ffca783ea4d7c5c7c4d0b17666a9a4c824205dc6"
+      "bytes": 2419,
+      "sha256": "b4f407bdf9b65949ff0001f56b896139f5908038e8f5f6390ec453425352af62"
     },
     {
       "path": "scripts/instance-backup.mjs",
       "bytes": 3085,
       "sha256": "493f319bf26645a3e5aa9dc5a012069d8ffbabacabc355c3ae007f850e07b786"
-    },
-    {
-      "path": "SECURITY.md",
-      "bytes": 1199,
-      "sha256": "2fbcec13e7dff4ec2f89a7e5f690c455fdf2162ec220a99ca70343a6cc2b7771"
     },
     {
       "path": "src/api-read.ts",
