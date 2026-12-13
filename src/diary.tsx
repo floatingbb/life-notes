@@ -157,7 +157,17 @@ export default function Diary({initialData}:{initialData?:{me:string,members:Mem
  useEffect(()=>{const h=(e:BeforeUnloadEvent)=>{if(dirty){e.preventDefault();e.returnValue='';}};window.addEventListener('beforeunload',h);return()=>window.removeEventListener('beforeunload',h)},[dirty]);
  async function load(more=false,includeActivity=false){const seq=++loadSequence.current;setLoading(true);try{const q=new URLSearchParams({filter:fetchFilter});if(more&&nextCursor)q.set('cursor',nextCursor);if(includeActivity)q.set('activity','1');const d:any=await readJson('/api/diary?'+q,p=>{if(mounted.current&&seq===loadSequence.current)setLoadHint(readProgressText(p))});if(mounted.current&&seq===loadSequence.current){setData(old=>({...d,posts:more?[...new Map([...old.posts,...d.posts].map(p=>[p.id,p])).values()]:d.posts}));if(d.activity)setActivity(d.activity);if(d.readAt)for(const post of d.posts)recordTimes.current.set(post.id,d.readAt);setShowingCache(false);await rememberAccount(d.me);setLastLoaded(new Date());setNextCursor(d.nextCursor||'');setName(d.members.find((m:Member)=>m.id===d.me)?.name||'');setError('')}}catch(e:any){if(seq===loadSequence.current)setError(e.message)}finally{if(seq===loadSequence.current){setLoading(false);setLoadHint('')}}}
  useEffect(()=>{if(initialLoad.current){initialLoad.current=false;return}load()},[fetchFilter]);
- useEffect(()=>{mounted.current=true;try{setLarge(localStorage.getItem('our-days-large')==='1')}catch{};setNow(new Date());const t=setInterval(()=>setNow(new Date()),60000);return()=>{mounted.current=false;clearInterval(t)}},[]);
+ useEffect(()=>{mounted.current=true;try{setLarge(localStorage.getItem('our-days-large')==='1')}catch{};
+ let clockTimer: number | undefined;
+ const scheduleClock=()=>{
+  window.clearInterval(clockTimer);
+  if(document.hidden)return;
+  setNow(new Date());
+  clockTimer=window.setInterval(()=>setNow(new Date()),60000);
+ };
+ scheduleClock();
+ document.addEventListener('visibilitychange',scheduleClock);
+ return()=>{mounted.current=false;document.removeEventListener('visibilitychange',scheduleClock);window.clearInterval(clockTimer)}},[]);
  useEffect(()=>{document.documentElement.dataset.largeType=large?'true':'false'},[large]);
  useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),4000);return()=>clearTimeout(t)},[toast]);
  async function act(payload:any){setBusy(true);try{const result=await sendDiary(payload);if(['hug','comment','favorite'].includes(payload.action)){if(result.post)patchPost(result.post);else if(result.patch||result.comment){const apply=(p:Post)=>p.id===(result.patch?.id||result.entry)?{...p,...(result.patch||{}),comments:result.comment?[...p.comments.filter(c=>c.id!==result.comment.id),result.comment]:p.comments}:p;setData(old=>({...old,posts:old.posts.map(apply)}));setMemory(old=>({...old,posts:old.posts.map(apply)}))}else{const updated=await readJson('/api/diary?entry='+encodeURIComponent(payload.id));if(updated.posts?.[0])patchPost(updated.posts[0])}}else await load();return true}catch(e:any){if(payload.action==='save'&&e.conflict)setSaveConflict(true);setToast(e.message);return false}finally{setBusy(false)}}
